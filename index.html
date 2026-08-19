@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Andreita!</title>
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+    body {
+      background-color: #0d0015;
+      color: #ff69b4;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    /* Lienzo para la lluvia de corazones */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    /* Contenedor del texto */
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
+    .text-display {
+      font-size: 3.2rem;
+      font-weight: bold;
+      color: #ff3385;
+      text-shadow: 0 0 20px #ff1493, 0 0 30px #ff69b4;
+      animation: pulse 1.2s infinite alternate;
+    }
+    .final-message {
+      display: none;
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+    .final-message h1 {
+      font-size: 3.5rem;
+      color: #ff1493;
+      text-shadow: 0 0 25px #ff69b4, 0 0 40px #ff1493;
+      margin-bottom: 10px;
+    }
+    .final-message p {
+      font-size: 1.8rem;
+      color: #ffffff;
+      text-shadow: 0 0 10px #ff69b4;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo de lluvia -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- Mensaje central -->
+  <div class="container">
+    <div id="display" class="text-display">3</div>
+    
+    <!-- Mensaje Final Personalizado para Andreita -->
+    <div id="finalMessage" class="final-message">
+      <h1>¡ANDREITA! 🎉💖</h1>
+      <p>¡Que tengas un día maravilloso!</p>
+    </div>
+  </div>
+
+  <script>
+    // --- Lluvia de Corazones ---
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const hearts = [];
+    const heartSymbols = ['♥', '💖', '💕', '💗', '💓'];
+
+    for (let i = 0; i < 60; i++) {
+      hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 20 + 10,
+        speed: Math.random() * 2 + 1,
+        symbol: heartSymbols[Math.floor(Math.random() * heartSymbols.length)],
+        opacity: Math.random() * 0.7 + 0.3
+      });
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      hearts.forEach(h => {
+        ctx.fillStyle = `rgba(255, 105, 180, ${h.opacity})`;
+        ctx.font = `${h.size}px Arial`;
+        ctx.fillText(h.symbol, h.x, h.y);
+
+        h.y += h.speed;
+
+        if (h.y > canvas.height) {
+          h.y = -20;
+          h.x = Math.random() * canvas.width;
+        }
+      });
+
+      requestAnimationFrame(animateHearts);
+    }
+
+    animateHearts();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // --- Secuencia de Texto ---
+    const display = document.getElementById('display');
+    const finalMessage = document.getElementById('finalMessage');
+
+    const sequence = [
+      { text: "3", delay: 1000 },
+      { text: "2", delay: 1000 },
+      { text: "1", delay: 1000 },
+      { text: "HAPPY", delay: 1200 },
+      { text: "BIRTHDAY", delay: 1200 },
+      { text: "TO YOU! ❤️", delay: 1500 }
+    ];
+
+    let step = 0;
+    function runSequence() {
+      if (step < sequence.length) {
+        display.innerText = sequence[step].text;
+        setTimeout(runSequence, sequence[step].delay);
+        step++;
+      } else {
+        display.style.display = 'none';
+        finalMessage.style.display = 'block';
+      }
+    }
+
+    setTimeout(runSequence, 1000);
+  </script>
+</body>
+</html>
